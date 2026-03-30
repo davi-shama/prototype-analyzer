@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+/*
+  Instrument Sans via next/font (--font-instrument-sans on <html>).
+  Primary CTA: flat mint pill, black label (reference style).
+*/
+:root {
+  --bg: #ffffff;
+  --fg: #0a0a0a;
+  --muted: #737373;
+  --muted-soft: #a3a3a3;
+  --surface-input: #ffffff;
+  --border-input: #e8e8e8;
+  --input-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.06),
+    0 2px 4px rgba(0, 0, 0, 0.04);
+  --accent: #ff4a2c;
+  --accent-hover: #e63e24;
+  --accent-pressed: #cc351f;
+  --secondary-bg: #f0f0f0;
+  --secondary-hover: #e5e5e5;
+  --secondary-fg: #0a0a0a;
+  --code-bg: #f7f7f7;
+  --divider: #ebebeb;
+  --error: #dc2626;
+  --chat-bg: #ffffff;
+  --chat-border: #ebebeb;
+  --chat-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  --btn-mint: #54febd;
+  --btn-mint-active: #3be0a8;
+  --btn-mint-fg: #0a0a0a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0a0a;
+    --fg: #fafafa;
+    --muted: #a3a3a3;
+    --muted-soft: #737373;
+    --surface-input: #141414;
+    --border-input: #333333;
+    --input-shadow:
+      0 4px 20px rgba(0, 0, 0, 0.5),
+      0 2px 8px rgba(0, 0, 0, 0.35);
+    --accent: #ff6b4a;
+    --accent-hover: #ff8566;
+    --accent-pressed: #e85a3d;
+    --secondary-bg: #262626;
+    --secondary-hover: #333333;
+    --secondary-fg: #fafafa;
+    --code-bg: #141414;
+    --divider: #262626;
+    --error: #f87171;
+    --chat-bg: #1a1a1a;
+    --chat-border: #333333;
+    --chat-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+    --btn-mint: #54febd;
+    --btn-mint-active: #3be0a8;
+    --btn-mint-fg: #0a0a0a;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 17px;
+  line-height: 1.47059;
+  letter-spacing: -0.022em;
+}
+
+.analyze-btn {
+  background-color: var(--btn-mint);
+  color: var(--btn-mint-fg);
+  box-shadow: none;
+}
+
+.analyze-btn:active {
+  background-color: var(--btn-mint-active);
+}
+
+.input-pill-shell {
+  box-shadow: var(--input-shadow);
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.input-pill-shell:focus-within {
+  box-shadow: var(--input-shadow);
+  border-color: var(--border-input);
+}
+
+@keyframes hero-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.35rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-animate-in {
+  animation: hero-rise-in 0.75s ease-in both;
+}
+
+.hero-animate-in-delayed {
+  animation: hero-rise-in 0.75s ease-in 0.16s both;
+}
+
+.hero-animate-in-delay-2 {
+  animation: hero-rise-in 0.75s ease-in 0.32s both;
+}
+
+.hero-animate-in-delay-3 {
+  animation: hero-rise-in 0.75s ease-in 0.48s both;
+}
+
+/* Side hero art: same timing family as hero-rise-in, starts after headline / form chain */
+@keyframes hero-slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-2rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes hero-slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(2rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.hero-animate-in-side-left {
+  animation: hero-slide-in-left 0.75s ease-in 0.56s both;
+}
+
+.hero-animate-in-side-right {
+  animation: hero-slide-in-right 0.75s ease-in 0.6s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-animate-in,
+  .hero-animate-in-delayed,
+  .hero-animate-in-delay-2,
+  .hero-animate-in-delay-3,
+  .hero-animate-in-side-left,
+  .hero-animate-in-side-right {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
